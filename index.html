@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snipmitt | The video editor for hands videos</title>
+<meta name="description" content="Snipmitt edits videos of your hands. It keeps the parts where something is happening and gives you a video you can post.">
+<link rel="icon" href="i/icon.png"><link rel="apple-touch-icon" href="i/icon.png"><meta property="og:title" content="Snipmitt | The video editor for hands videos"><meta property="og:description" content="You make it. Snipmitt edits it."><meta property="og:image" content="https://snipmitt.com/i/share.jpg"><meta property="og:url" content="https://snipmitt.com/"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://snipmitt.com/">
+<meta name="claude:search" content="Snipmitt website: a video editor made for hands videos: cooking, ASMR, nails, unboxing and crafts. Peach and copper look with swinging 3D charms, a fluffy character that waves, a real app recording in a phone, a before and after, features, pricing and questions. Landing page, app website, homepage.">
+<script type="importmap">{"imports":{"three":"./lib/three.js","three/addons/environments/RoomEnvironment.js":"./lib/RoomEnvironment.js","three/addons/geometries/RoundedBoxGeometry.js":"./lib/RoundedBoxGeometry.js"}}</script>
+<style>
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(f/nunito-latin-800-normal.woff2)}@font-face{font-family:Nunito;font-weight:900;font-display:swap;src:url(f/nunito-latin-900-normal.woff2)}
+:root{--ink:#2b1a16;--mut:#6f5850;--cop:#c4552f;--pe:#ffb894;--co:#ff8f6c;--gl:rgba(255,255,255,.58);
+--sh:0 1.5px 0 rgba(255,255,255,.95) inset,0 -3px 8px rgba(150,80,50,.09) inset,0 18px 40px -18px rgba(120,55,30,.38);
+--bt:0 1.5px 0 rgba(255,255,255,.75) inset,0 -5px 9px rgba(190,70,35,.28) inset,0 16px 28px -10px rgba(225,95,55,.6)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;color-scheme:light;color:var(--ink);font:500 17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;
+background:linear-gradient(180deg,#ffd9c2 0,#ffeadd 900px,#fff8f2 1900px,#fff3ea 38%,#fffaf6 55%,#ffeee2 74%,#fff6ef 82%,#ffe0cd 100%)}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3,.r{font-family:"Nunito",ui-rounded,"SF Pro Rounded",-apple-system,sans-serif;font-weight:900;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,68px)}h2{font-size:clamp(32px,4.4vw,52px)}h3{font-size:20px;letter-spacing:-.01em}
+p{color:var(--mut);text-wrap:pretty}a{color:inherit}img,video,canvas{display:block}
+.w{width:min(1160px,100% - 40px);margin-inline:auto}section{padding-block:clamp(56px,8vw,112px);position:relative}
+.mid{text-align:center;margin-inline:auto;max-width:640px}.mid p{margin-top:14px;font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:56px;padding:0 30px;border:0;border-radius:30px;font:700 17px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#331a10;text-decoration:none;cursor:pointer;background:linear-gradient(165deg,#ffe0c8,#ffb48e 45%,#ff9068);box-shadow:var(--bt);transition:transform .35s cubic-bezier(.3,1.7,.5,1),filter .25s;position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);transform:translateX(-120%)}
+.btn:hover:after{transform:translateX(120%);transition:transform .8s}.btn:hover{transform:translateY(-3px)}.btn:active{transform:scale(.96)}.btn.s{min-height:46px;padding:0 20px;font-size:15px}
+:focus-visible{outline:3px solid var(--cop);outline-offset:3px}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.4));box-shadow:var(--sh)}
+.js .rv{opacity:0;transform:translateY(44px) scale(.97);transition:opacity .9s var(--d,0s),transform 1.1s cubic-bezier(.2,.9,.25,1) var(--d,0s)}.js .rv.on{opacity:1;transform:none}
+nav{position:fixed;z-index:50;top:14px;left:0;right:0;pointer-events:none}nav>div{display:flex;justify-content:space-between;align-items:center;gap:10px}nav>div>*{pointer-events:auto}
+.logo{display:flex;align-items:center;gap:2px;height:58px;border-radius:30px;overflow:hidden;padding-right:20px;text-decoration:none;font:900 21px "Nunito",ui-rounded,sans-serif;letter-spacing:-.02em;color:var(--ink);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}.logo img{width:62px;height:62px;max-width:none;transition:transform .4s cubic-bezier(.3,1.7,.5,1)}.logo:hover img{transform:rotate(-12deg) scale(1.08)}
+.links{display:flex;padding:6px;border-radius:32px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}.links a{text-decoration:none;font-weight:600;font-size:15px;padding:11px 18px;border-radius:24px;transition:background .3s}.links a:hover,.links a.at{background:rgba(255,160,120,.28)}
+@media(max-width:820px){.links{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head><body>
+<nav><div class="w"><a class="logo glass" href="#top" aria-label="Snipmitt home"><img src="i/logo.webp" alt="" style="width:auto;height:44px;margin:0 6px 0 12px">Snipmitt</a><div class="links glass"><a href="#film">What you film</a><a href="#how">See it work</a><a href="#pricing">Plans</a><a href="#faq">Questions</a></div><a class="btn s" href="https://claude.ai/artifact/NKtR9M3Wgu5Bj8dW64CAjc">Try it free</a></div></nav>
+
+<style>
+.hero{padding-top:138px;padding-bottom:0;text-align:center;min-height:900px;overflow-x:clip}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(46% 40% at 50% 62%,rgba(255,255,255,.85),transparent 70%),radial-gradient(40% 40% at 8% 20%,rgba(255,170,125,.55),transparent 70%),radial-gradient(38% 42% at 96% 30%,rgba(255,196,150,.7),transparent 70%)}
+#charms{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.say{position:relative;z-index:3;max-width:640px;margin:auto;padding-inline:20px}.say p{font-size:19px;margin:18px auto 26px;max-width:32em}
+.say small{display:block;margin-top:14px;font-size:14px;color:var(--mut)}
+.ln{display:block;overflow:hidden;padding-block:.06em .1em;margin-block:-.06em -.1em}.ln span{display:inline-block;animation:up 1.1s cubic-bezier(.2,.9,.2,1) both}.ln+.ln span{animation-delay:.13s}@keyframes up{from{transform:translateY(115%) rotate(4deg)}}
+.stage{position:relative;z-index:3;margin:44px auto 0;width:300px;perspective:1500px}
+.ph{position:relative;width:300px;aspect-ratio:390/845;transform-style:preserve-3d;transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-14deg));will-change:transform}
+.ph i{position:absolute;inset:0;border-radius:52px;background:linear-gradient(120deg,#f7c3a6,#8d4a33 30%,#ffd9c4 52%,#84412b 78%,#f1b092);transform:translateZ(calc(var(--n)*-2.4px))}
+.ph .f{position:absolute;inset:0;border-radius:52px;background:#170f0d;padding:9px;box-shadow:0 0 0 2px #f6c3a8 inset,0 0 0 4px #3b211a inset}
+.scr{position:relative;height:100%;border-radius:43px;overflow:hidden;background:#fbf8f6;isolation:isolate}.scr video{position:absolute;left:0;right:0;bottom:0;width:100%;height:calc(100% - 44px);object-fit:cover}
+.bar{position:absolute;z-index:2;inset:0 0 auto;height:44px;font:700 14px/44px -apple-system,system-ui,sans-serif;text-align:left;padding-left:30px;background:linear-gradient(100deg,#fbf8f6 40%,#ffe9df)}.bar:before{content:"";position:absolute;left:50%;top:10px;width:84px;height:25px;margin-left:-42px;border-radius:14px;background:#0c0908}.bar:after{content:"";position:absolute;right:26px;top:16px;width:23px;height:11px;border-radius:4px;box-shadow:0 0 0 1.5px var(--ink) inset;background:linear-gradient(90deg,var(--ink) 74%,transparent 74%);background-clip:content-box;padding:3px}
+.glare{position:absolute;inset:0;z-index:3;border-radius:43px;background:linear-gradient(calc(115deg + var(--ry,0deg)),rgba(255,255,255,.34),transparent 32%,transparent 70%,rgba(255,255,255,.14));pointer-events:none}
+.shad{position:absolute;left:-14%;right:-14%;bottom:-34px;height:80px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,50,25,.42),transparent)}
+#pal{position:absolute;z-index:3;width:330px;height:330px;left:248px;bottom:-34px;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 18px 16px rgba(120,50,25,.28))}
+@media(max-width:820px){.hero{padding-top:270px}#pal{width:170px;height:170px;left:158px;bottom:-46px;z-index:3}.stage{width:260px}.ph{width:260px}}
+</style>
+<section class="hero" id="top"><canvas id="charms" aria-hidden="true"></canvas>
+<div class="say"><h1><span class="ln"><span>Busy hands.</span></span><span class="ln"><span>Finished videos.</span></span></h1>
+<p>Snipmitt watches what your hands are doing, keeps the parts where something is happening, and gives you a video you can post. No talking needed.</p>
+<a class="btn" href="https://claude.ai/artifact/NKtR9M3Wgu5Bj8dW64CAjc">Try it on 3 videos, free</a><small>No card. Works in your phone’s browser.</small></div>
+<div class="stage"><div class="shad"></div><canvas id="pal" width="600" height="600" role="img" aria-label="The fluffy peach character waving"></canvas>
+<div class="ph" id="ph"><i style="--n:6"></i><i style="--n:5"></i><i style="--n:4"></i><i style="--n:3"></i><i style="--n:2"></i><i style="--n:1"></i><div class="f"><div class="scr"><div class="bar">9:41</div><video src="v/app.mp4" poster="i/app.jpg" muted loop playsinline autoplay aria-label="Recording of the app cutting cooking and coffee clips"></video><div class="glare"></div></div></div></div></div>
+</section>
+
+<style>
+.tape{padding-block:84px 30px;overflow:hidden;text-align:center}.tape p{font-size:15px;margin-bottom:20px}
+.run{display:flex;width:max-content;animation:run 34s linear infinite}.run span{font:900 26px "Nunito",ui-rounded,sans-serif;letter-spacing:-.02em;padding-inline:30px;color:#a65a3d;white-space:nowrap}@keyframes run{to{transform:translateX(-50%)}}
+.tape .run{-webkit-mask:none}.tape:before,.tape:after{content:"";position:absolute;z-index:2;top:0;bottom:0;width:12%;pointer-events:none}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.num{position:relative;padding:34px 22px 30px;border-radius:38px;text-align:center;color:#ffe9dc;font:900 21px "Nunito",ui-rounded,sans-serif;background:radial-gradient(90% 70% at 50% 28%,#7c3420,#3a1710 62%,#25100c);box-shadow:0 1.5px 0 rgba(255,215,190,.5) inset,0 -10px 30px rgba(255,130,80,.18) inset,0 36px 60px -28px rgba(100,35,15,.75);transform-style:preserve-3d;transition:transform .25s ease-out}
+.num img{width:86%;max-width:290px;height:auto;margin:0 auto 20px;transform:translateZ(12px);filter:drop-shadow(0 18px 14px rgba(0,0,0,.45));animation:fl 6s ease-in-out infinite}.num:nth-child(2) img{animation-delay:-2s}.num:nth-child(3) img{animation-delay:-4s}@keyframes fl{50%{transform:translateZ(12px) translateY(-9px) rotate(-1.4deg)}}
+.note{text-align:center;font-size:14px;margin-top:22px}
+@media(max-width:640px){.nums{grid-template-columns:1fr;gap:14px}.num{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;text-align:left;padding:20px 24px;gap:14px;border-radius:30px}.num img{margin:0;width:100%}}
+</style>
+<section class="tape"><p>Made for the videos where your hands do the talking</p><div class="run" id="run"></div></section>
+<section style="padding-top:20px"><div class="w"><div class="nums" style="perspective:1200px"><div class="num rv"><img src="i/na.webp" width="767" height="342" alt="0:59">filmed</div><div class="num rv" style="--d:.1s"><img src="i/nb.webp" width="778" height="341" alt="0:27">ready to post</div><div class="num rv" style="--d:.2s"><img src="i/nc.webp" width="780" height="345" alt="7 seconds">to cut it</div></div><p class="note">Timed on a computer with five cooking and coffee clips. Your time depends on your clips and your device.</p></div></section>
+
+<style>
+.reel{display:flex;gap:20px;margin-top:46px;padding:10px max(20px,calc(50vw - 580px)) 60px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;perspective:1400px}.reel figure{flex:0 0 250px;margin:0;scroll-snap-align:center;transition:transform .3s ease-out}.reel .vid{border-radius:38px}.reel figcaption{position:absolute;z-index:2;left:20px;bottom:20px;color:#fff;font-size:25px;text-shadow:0 2px 14px rgba(40,15,5,.7)}.reel .vid:before{content:"";position:absolute;z-index:1;inset:55% 0 0;background:linear-gradient(transparent,rgba(40,16,8,.65))}
+</style>
+<section id="film" style="padding-inline:0"><div class="w mid rv"><h2>If your hands are in it, it works</h2><p>Food, coffee, jewelry, anything you make or show with your hands.</p></div><div class="reel" id="reel" tabindex="0" aria-label="Kinds of videos"></div></section>
+
+<style>
+.flow{padding-block:40px 60px}.tl{position:relative;border-radius:38px;padding:20px 24px 26px 64px;background:linear-gradient(180deg,#33201a,#1d110e);box-shadow:0 1.5px 0 rgba(255,220,200,.35) inset,0 50px 80px -40px rgba(90,35,15,.8);color:#d8b5a4;font-size:13px}
+.rul{display:flex;justify-content:space-between;padding-bottom:14px}.trk{position:relative;height:164px;border-radius:20px;background:rgba(255,225,205,.07);margin-top:12px}.trk:before{content:attr(data-n);position:absolute;left:-44px;top:50%;translate:0 -50%}
+.trk b{position:absolute;top:18px;width:92px;height:128px}.head{position:absolute;top:14px;bottom:20px;left:64px;width:2px;background:#ff9068;z-index:4}.head:before{content:"";position:absolute;left:-8px;top:0;width:18px;height:22px;border-radius:6px 6px 9px 9px;background:linear-gradient(#ffc7a8,#ff8158);box-shadow:var(--bt)}
+.sen{text-align:center;max-width:920px;margin:150px auto 0;font-size:clamp(30px,4.6vw,56px);line-height:1.34}.sen b{display:inline-block;width:1.02em;height:1.24em;vertical-align:-.28em;margin-inline:.08em}
+.tile{position:absolute;left:0;top:0;width:92px;height:128px;z-index:6;border-radius:20px;overflow:hidden;transform-origin:0 0;box-shadow:0 16px 26px -10px rgba(60,20,8,.6);will-change:transform}.tile video{width:100%;height:100%;object-fit:cover}.tile video[src*=caramel]{object-position:50% 100%;transform:scale(1.5);transform-origin:50% 88%}.tile:after{content:"";position:absolute;inset:0;border-radius:20px;box-shadow:0 2px 2px rgba(255,255,255,.85) inset,0 -6px 12px rgba(255,150,110,.35) inset,0 0 0 1px rgba(255,255,255,.25) inset;background:linear-gradient(150deg,rgba(255,255,255,.42),transparent 38%)}
+@media(max-width:640px){.tl{padding:16px 14px 18px 40px;border-radius:28px}.trk{height:104px}.trk:before{left:-26px}.trk b,.tile{width:58px;height:80px}.trk b{top:12px}.head{left:40px}.tile,.tile:after{border-radius:14px}.sen{margin-top:110px}}
+</style>
+<section class="flow" id="flow"><div class="w"><div class="tl" id="tl"><div class="rul"><span>0:00</span><span>0:02</span><span>0:04</span><span>0:06</span><span>0:08</span></div><div class="trk" data-n="1"><b data-c="sauce" style="left:4%"></b><b data-c="slice" style="left:38%"></b><b data-c="latte" style="left:74%"></b></div><div class="trk" data-n="2"><b data-c="berry" style="left:20%"></b><b data-c="caramel" style="left:57%"></b></div><div class="head" id="head"></div></div>
+<p class="sen r" style="color:var(--ink)">It keeps every spread <b data-c="sauce"></b> every slice <b data-c="slice"></b> every sprinkle <b data-c="berry"></b> every drizzle <b data-c="caramel"></b> and the perfect pour <b data-c="latte"></b></p></div></section>
+
+<style>
+.ba{display:grid;grid-template-columns:1fr 1.15fr;gap:50px;align-items:center}.ba .t p{margin-top:16px;font-size:18px;max-width:30em}.clk{display:flex;align-items:baseline;gap:14px;margin-top:28px;font-size:46px}.clk em{white-space:nowrap;font:600 15px -apple-system,system-ui,sans-serif;letter-spacing:0;color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;perspective:1300px}.two figure{margin:0;text-align:center;transition:transform .3s ease-out}.two figcaption{font-size:22px;margin-bottom:14px}
+.vid{position:relative;border-radius:34px;overflow:hidden;aspect-ratio:9/16;box-shadow:0 40px 60px -30px rgba(110,45,20,.65);transform:translateZ(0)}.vid video{width:100%;height:100%;object-fit:cover}.vid:after{content:"";position:absolute;inset:0;border-radius:34px;box-shadow:0 2px 2px rgba(255,255,255,.6) inset;pointer-events:none}
+.vid span{position:absolute;left:14px;top:14px;padding:7px 13px;border-radius:18px;font:700 15px -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff;background:rgba(35,15,8,.55)}.cap{position:absolute;left:8%;right:8%;bottom:17%;margin:0;color:#fff;font-size:clamp(19px,2.3vw,28px);text-shadow:0 2px 0 #2b1a16,0 0 12px rgba(40,15,5,.8)}.cap.pop{animation:pop .35s cubic-bezier(.3,1.8,.5,1)}@keyframes pop{from{transform:scale(.6)}}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:clamp(56px,8vw,110px)}
+.step{position:relative;overflow:hidden;border-radius:40px;padding:34px 26px 0;text-align:center;height:540px;background:linear-gradient(170deg,#ffd7bd,#ff9c75);box-shadow:0 2px 0 rgba(255,255,255,.8) inset,0 40px 60px -34px rgba(200,85,45,.7)}.step h3{font-size:25px;color:#43200f}.step:nth-child(2){background:linear-gradient(170deg,#ffe3cd,#ffb58f)}
+.step .m{position:relative;width:250px;margin:28px auto 0;padding:7px;border-radius:42px;background:#1b110e;box-shadow:0 0 0 2px #ffd6bf inset,0 30px 40px -18px rgba(90,30,10,.6);transition:transform .6s cubic-bezier(.2,.9,.3,1)}.step:hover .m{transform:translateY(-16px) rotate(-1.5deg)}.step .m video{width:100%;height:auto;aspect-ratio:780/1594;border-radius:35px;background:#fbf8f6}
+@media(max-width:480px){.clk{font-size:36px;gap:9px}.clk em{font-size:14px}}@media(max-width:900px){.ba{grid-template-columns:1fr;gap:34px}.three{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(320px,82%);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 50px;scrollbar-width:none}.step{scroll-snap-align:center}}
+</style>
+<section id="how"><div class="w"><div class="ba"><div class="t rv"><h2>Same clips. Less than half the length.</h2><p>On the left, the raw take with all the waiting left in. On the right, only the parts where your hands are doing something.</p><div class="clk r"><span id="c1">0:59</span><em>filmed</em><span style="color:var(--cop)" id="c2">0:27</span><em>ready to post</em></div></div>
+<div class="two" id="two"><figure class="rv"><figcaption class="r">Before</figcaption><div class="vid"><video src="v/before.mp4" poster="i/sauce.jpg" muted loop playsinline></video><span id="bt">0:00</span></div></figure><figure class="rv" style="--d:.12s"><figcaption class="r" style="color:var(--cop)">After</figcaption><div class="vid"><video id="af" src="v/after.mp4" poster="i/caramel.jpg" muted loop playsinline></video><p class="cap r" id="cap">what I made today</p></div></figure></div></div>
+<div class="three" tabindex="0" aria-label="How the app works in three steps"><div class="step rv"><h3>It watches your hands and cuts the waiting</h3><div class="m"><video src="v/s1.mp4" poster="i/s1.jpg" muted loop playsinline></video></div></div><div class="step rv" style="--d:.1s"><h3>It shows you everything it took out</h3><div class="m"><video src="v/s2.mp4" poster="i/s2.jpg" muted loop playsinline></video></div></div><div class="step rv" style="--d:.2s"><h3>Type your words and they’re timed for you</h3><div class="m"><video src="v/s3.mp4" poster="i/s3.jpg" muted loop playsinline></video></div></div></div></div></section>
+
+<style>
+.fe{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px;perspective:1200px}.fe li{padding:24px 22px 26px;border-radius:30px;transition:transform .25s ease-out}.fe p{font-size:15.5px;line-height:1.45;margin-top:7px}
+.ic{display:grid;place-items:center;width:58px;height:58px;border-radius:20px;margin-bottom:18px;background:linear-gradient(155deg,#ffe3cd,#ffab84 50%,#ff8258);box-shadow:var(--bt);transition:transform .5s cubic-bezier(.3,1.8,.5,1)}li:hover .ic{transform:rotate(-10deg) scale(1.12)}.ic svg{width:29px;height:29px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 1px rgba(170,60,25,.55))}
+@media(max-width:960px){.fe{grid-template-columns:1fr 1fr}}@media(max-width:520px){.fe{gap:12px}.fe li{padding:18px 16px 20px;border-radius:26px}.fe h3{font-size:18px}.fe p{font-size:15px}}
+</style>
+<section style="padding-top:20px"><div class="w"><div class="mid rv"><h2>Everything after filming, handled</h2></div><ul class="fe" id="fe"></ul></div></section>
+
+
+
+<style>
+.pr{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;margin-top:40px;padding:26px;border-radius:44px}.seg{display:flex;padding:5px;border-radius:30px;background:rgba(170,90,55,.1);box-shadow:0 3px 7px rgba(130,60,30,.14) inset}.seg button{flex:1;min-height:46px;border:0;border-radius:25px;background:none;font:650 15px -apple-system,system-ui,sans-serif;color:var(--ink);cursor:pointer;padding:0 8px}.seg button[aria-pressed=true]{background:#fff;box-shadow:var(--sh)}
+.pl{display:grid;gap:12px;margin-top:16px}.pl label{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:26px;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}.pl label:has(:checked){transform:scale(1.025);background:linear-gradient(160deg,#fff,#ffe3d1);box-shadow:var(--sh),0 0 0 3px var(--co)}.pl label:has(:focus-visible){outline:3px solid var(--cop);outline-offset:4px}.pl input{appearance:none;width:26px;height:26px;margin:0;flex:none;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(130,60,30,.35) inset;outline:0}.pl input:checked{background:radial-gradient(circle at 36% 28%,#fff 0 10%,#ffc5a4 26%,#ff7e52 78%);box-shadow:0 6px 10px -4px rgba(225,95,55,.7)}.pl div{flex:1}.pl b{font:900 20px "Nunito",ui-rounded,sans-serif}.pl small{display:block;font-size:15px;color:var(--mut);line-height:1.3}.pl strong{font:900 25px "Nunito",ui-rounded,sans-serif;text-align:right}.pl strong small{font:500 13px -apple-system,system-ui,sans-serif}
+.inc{padding:14px 10px 8px;display:flex;flex-direction:column}.inc li{display:flex;gap:12px;padding:9px 0;color:var(--ink)}.inc li:before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.4 3.3L17 9'/%3E%3C/svg%3E"),linear-gradient(160deg,#ffc3a1,#ff7e52);box-shadow:var(--bt)}.inc .btn{margin-top:auto}.inc>p{font-size:14px;margin-top:14px;text-align:center}.inc ul{margin:10px 0 22px}
+details{border-radius:28px;margin-top:12px}summary{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:68px;padding:12px 24px;cursor:pointer;list-style:none;font:900 19px/1.25 "Nunito",ui-rounded,sans-serif}summary::-webkit-details-marker{display:none}summary:after{content:"+";flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font:600 24px/1 -apple-system,sans-serif;background:linear-gradient(160deg,#ffe3cd,#ff9c75);box-shadow:var(--bt);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}details[open] summary:after{transform:rotate(135deg)}details p{padding:0 24px 24px;max-width:62ch}details[open] p{animation:dn .45s cubic-bezier(.2,.9,.3,1)}@keyframes dn{from{opacity:0;transform:translateY(-12px)}}
+@media(max-width:820px){.pr{grid-template-columns:1fr;padding:18px;border-radius:36px}.pl label{padding:16px}}
+</style>
+<section id="pricing"><div class="w" style="max-width:1000px"><div class="mid rv"><h2>Your first 3 videos are free</h2><p>Editing by hand is always free. Pick a plan when you want more automatic cuts.</p></div>
+<div class="pr glass rv"><div><div class="seg" id="seg"><button aria-pressed="true">Monthly</button><button aria-pressed="false">Yearly, save 50%</button></div><div class="pl" id="pl"></div></div>
+<div class="inc"><h3 id="pn">Creator includes</h3><ul><li>Cuts to your hands, and keeps every sentence whole</li><li>Up to 10 clips in one go</li><li>Full editor, captions and voiceover</li><li>Saves up to 4K, nothing stamped on it</li></ul><a class="btn" href="https://claude.ai/artifact/NKtR9M3Wgu5Bj8dW64CAjc">Start with 3 free videos</a><p id="pt"></p><p style="margin-top:6px">Paid plans aren’t open yet, so nothing can be charged. Prices are in US dollars and tax may be added. See the <a href="terms.html">Terms</a>.</p></div></div></div></section>
+
+<section id="faq" style="padding-top:20px"><div class="w" style="max-width:820px"><div class="mid rv" style="margin-bottom:34px"><h2>Good questions</h2></div>
+<details class="glass" open><summary>What if I talk in my videos?</summary><p>Your voice is safe. It listens for talking and keeps your sentences whole, so you don’t get cut off mid-word. You can also tell it to follow only your hands or only your voice.</p></details>
+<details class="glass"><summary>What if there’s no talking at all?</summary><p>That’s what it was made for. It watches the picture, so ASMR, cooking and quiet crafts work without a single word.</p></details>
+<details class="glass"><summary>What if it takes out something I love?</summary><p>Put it back. Open “What I cut” to watch every part it took out, then tap the one you want. You can also split, trim, add text, captions, overlays and a voiceover yourself.</p></details>
+<details class="glass"><summary>Do my videos get uploaded?</summary><p>Your video file stays on your device. Before your first cut it asks if you want AI help. If you say yes, small still pictures from your clip go to an AI called Claude so it can spot the best moments. If you say no, they aren’t sent, and it still cuts.</p></details>
+<details class="glass"><summary>Do I have to show my face?</summary><p>No. It’s built around your hands and what they’re doing.</p></details></div></section>
+
+<style>
+.show{padding:0;margin-top:90px;height:min(860px,118vw + 330px);min-height:720px;overflow:hidden;color:#fff0e6;border-radius:64px 64px 0 0;background:radial-gradient(56% 46% at 50% 40%,#a54a2c,#5a2416 48%,#2a110b 100%)}
+.show .big{position:absolute;left:50%;top:70px;width:min(760px,92vw);aspect-ratio:16/10;translate:-50% 0;border-radius:36px;overflow:hidden;box-shadow:0 0 0 10px #1a0b07,0 0 0 12px rgba(255,190,155,.45),0 0 130px 20px rgba(255,140,90,.5)}.big video{width:100%;height:100%;object-fit:cover;object-position:50% 62%}.big:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(45,15,7,.72),rgba(45,15,7,.08) 62%)}
+.show .tx{position:absolute;z-index:3;inset:104px 0 auto;text-align:center;padding-inline:30px}.show h2{text-shadow:0 4px 24px rgba(40,10,0,.6)}.show .btn{margin-top:22px}
+#star{position:absolute;z-index:2;left:50%;bottom:170px;width:min(330px,56vw);aspect-ratio:1;margin-left:calc(min(330px,56vw)/-2);cursor:pointer;filter:drop-shadow(0 24px 22px rgba(20,5,0,.6))}
+.crew{position:absolute;inset:auto 0 0;height:330px;z-index:4;pointer-events:none}.crew i{position:absolute;bottom:-70px;width:var(--s);height:var(--s);margin-left:calc(var(--s)/-2);background-size:800% 600%;filter:hue-rotate(-10deg) saturate(1.35) brightness(var(--b));will-change:transform}
+footer{background:#2a110b;color:#e2bfae;position:relative;z-index:5;padding:26px 0 34px;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}footer a{display:inline-block;padding:10px 0;margin-right:22px;text-decoration:none}footer a:hover{color:#fff}
+@media(max-width:640px){.show{border-radius:44px 44px 0 0}.show .big{aspect-ratio:4/5;top:50px}.show .tx{top:84px}#star{bottom:140px}.crew{height:240px}}
+</style>
+<section class="show" id="show"><div class="big"><video src="v/after.mp4" poster="i/caramel.jpg" muted loop playsinline></video></div><div class="tx"><h2>Go film the next one.</h2><a class="btn" href="https://claude.ai/artifact/NKtR9M3Wgu5Bj8dW64CAjc">Try it on 3 videos, free</a></div><canvas id="star" width="600" height="600" role="img" aria-label="The character on stage"></canvas><div class="crew" id="crew" aria-hidden="true"></div></section>
+<footer><div class="w"><div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="licences.html">Licences</a><a href="mailto:support@snipmitt.com">support@snipmitt.com</a></div><span>© 2026 Snipmitt</span><p style="flex-basis:100%;font-size:13px;line-height:1.5;color:#d3ac9b">The sample videos are licensed stock clips, not customers’ videos. The people in them don’t endorse Snipmitt. The app screens are real recordings. Snipmitt isn’t connected to TikTok or Instagram.</p></div></footer>
+<script src="site.js"></script><script type="module" src="charms.js"></script>
+</body></html>
