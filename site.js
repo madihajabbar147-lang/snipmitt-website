@@ -6,13 +6,14 @@ const kinds=['ASMR','Product reviews','Cooking','Unboxing','Crafts','Nails and b
 $('#run').innerHTML=[...kinds,...kinds,...kinds,...kinds].map(k=>`<span>${k}</span>`).join('');
 const F=[['Follows your hands','Keeps the doing, drops the waiting.','M6 6a3 3 0 1 0 .01 0M6 18a3 3 0 1 0 .01 0M8.2 8 20 18M8.2 16 20 6'],['Best moment first','Opens on the good part so people stay.','m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.700 19.400l1.200-6L3.400 9.300l6-.7z'],['Voice stays whole','Talking? It won’t cut you off mid-word.','M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M5 11a7 7 0 0 0 14 0M12 18v3'],['What I cut','See every part it took out.','M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M12 9a3 3 0 1 0 .01 0'],['Captions','Type your lines. The timing is done.','M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1M7 11h4M14 11h3M7 15h7'],['A whole pile of clips','Up to 10 in one go, each its own video.','M12 3 3 8l9 5 9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5'],['Film with a script','Your lines scroll while you record.','M4 7h3l2-2h6l2 2h3v12H4zM12 9.500a3.500 3.500 0 1 0 .01 0'],['Full quality','Saves up to 4K with nothing stamped on it.','M12 3v12M7 10l5 5 5-5M4 20h16']];
 $('#fe').innerHTML=F.map(([h,p,d],i)=>`<li class="glass rv" data-tilt style="--d:${i%4*.07}s"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></span><h3>${h}</h3><p>${p}</p></li>`).join('');
-const R=[['slice','Cooking'],['berry','Baking'],['latte','Coffee'],['caramel','ASMR pours'],['rings','Jewelry'],['sauce','Pizza night']];
+const R=[['watch','Unboxing'],['berry','Baking'],['latte','Coffee'],['caramel','ASMR pours'],['rings','Jewelry'],['sauce','Pizza night']];
 $('#reel').innerHTML=R.map(([v,n],i)=>`<figure data-tilt class="rv" style="--d:${i*.07}s"><div class="vid"><video src="v/${v}.mp4" poster="i/${v}.jpg" muted loop playsinline></video><figcaption class="r">${n}</figcaption></div></figure>`).join('');
 
 /* ---- pricing ---- */
-const P=[['Creator','100 cuts a month',19.99,119.99],['Studio','Unlimited cuts',39.99,239.99]];let yr=0,pk=0;
-const plan=()=>{$('#pl').innerHTML=P.map((p,i)=>`<label class="glass"><input type="radio" name="plan" id="plan${i}" ${i===pk?'checked':''}><div><b>${p[0]}</b><small>${p[1]}</small></div><strong>$${p[yr?3:2]}<small>${yr?'a year':'a month'}</small></strong></label>`).join('');words()};
-const words=()=>{const p=P[pk];$('#pn').textContent=p[0]+' includes';$('#pt').textContent=`Free first. Then $${p[yr?3:2]} ${yr?'a year':'a month'} if you choose ${p[0]}. Cancel any time.`};
+const P=[['Creator','100 cuts a month',19.99,119.99],['Studio','300 cuts a month',39.99,239.99],['Lifetime','100 cuts every month',299.99,299.99,1]];let yr=0,pk=0;
+const per=p=>p[4]?'one time':yr?'a year':'a month';
+const plan=()=>{$('#pl').innerHTML=P.map((p,i)=>`<label class="glass"><input type="radio" name="plan" id="plan${i}" ${i===pk?'checked':''}><div><b>${p[0]}</b><small>${p[1]}</small></div><strong>$${p[yr?3:2]}<small>${per(p)}</small></strong></label>`).join('');words()};
+const words=()=>{const p=P[pk];$('#pn').textContent=p[0]+' includes';$('#pt').textContent=`Free first. Then $${p[yr?3:2]} ${per(p)} if you choose ${p[0]}. ${p[4]?'Pay one time, nothing renews.':'Cancel any time.'}`};
 $('#pl').addEventListener('change',e=>{pk=+e.target.id.slice(4);words()});$$('#seg button').forEach((b,i)=>b.onclick=()=>{yr=i;$$('#seg button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));plan()});plan();
 
 /* ---- things appear as you reach them; videos only play on screen ---- */
@@ -50,7 +51,7 @@ function pal(p,t,dt){const r=p.c.getBoundingClientRect();if(r.bottom<-60||r.top>
 const crew=$('#crew');let folk=[];
 function seat(){const n=innerWidth<640?4:innerWidth<1000?6:8,big=innerWidth<640?170:255;folk=[];crew.innerHTML='';for(const [row,cnt,s,b,y] of [[0,n+1,big*.82,.8,96],[1,n,big,.95,34]])for(let i=0;i<cnt;i++){const e=document.createElement('i');const ch=(i*3+row)%4===1;e.style.cssText=`--s:${s}px;--b:${b};left:${(i+.5)/cnt*100}%;background-image:url(i/${ch?'ch':'sw'}.webp)`;crew.append(e);folk.push({e,row,y,ph:i*1.7+row,ch:(i*3+row)%4===1,x:(i+.5)/cnt,a:0})}}seat();
 /* ---- clips fly out of the timeline into the sentence ---- */
-const flow=$('#flow'),tiles=$$('#tl b').map((from,i)=>{const c=from.dataset.c,t=document.createElement('div');t.className='tile';t.innerHTML=`<video src="v/${c}.mp4" poster="i/${c}.jpg" muted loop playsinline></video>`;flow.append(t);watchVideo($('video',t));return{t,from,to:$(`.sen b[data-c=${c}]`),i:['sauce','slice','berry','caramel','latte'].indexOf(c),c}});
+const flow=$('#flow'),tiles=$$('#tl b').map((from,i)=>{const c=from.dataset.c,t=document.createElement('div');t.className='tile';t.innerHTML=`<video src="v/${c}.mp4" poster="i/${c}.jpg" muted loop playsinline></video>`;flow.append(t);watchVideo($('video',t));return{t,from,to:$(`.sen b[data-c=${c}]`),i:['sauce','watch','berry','caramel','latte'].indexOf(c),c}});
 const track=$('.trk');function measure(){const b=flow.getBoundingClientRect(),q=(e,k)=>{const r=e.getBoundingClientRect();return[r.left-b.left,r.top-b.top,r.width]};tiles.forEach(o=>{o.a=q(o.from);o.b=q(o.to)});o0=[$('#tl').offsetWidth]}let o0;
 function flight(t){const b=flow.getBoundingClientRect();if(b.bottom<-100||b.top>innerHeight+100)return;const p=cl((innerHeight*.62-b.top)/(b.height*.62));
  const hd=(t*.13)%1,tl=$('#tl').offsetWidth,pad=innerWidth<641?40:64;$('#head').style.transform=`translateX(${hd*(tl-pad-24)}px)`;
